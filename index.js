@@ -19,6 +19,14 @@ fsp.open = async function(...args) {
 };
 const path = require('path');
 const http = require('http');
+const port = process.env.PORT || 10000;
+http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("Bot is running");
+}).listen(port, "0.0.0.0", () => {
+  console.log(`Server listening on port ${port}`);
+});
+
 const QRCode = require('qrcode');
 const { Boom } = require('@hapi/boom');
 const { sendButtons, sendInteractiveMessage } = require('gifted-btns');
